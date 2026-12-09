@@ -105,6 +105,26 @@ openssl req -x509 -newkey rsa:2048 -nodes \
 Without it those four tests print a `SKIP` line and pass, so a fresh clone stays
 green. Regenerate them before trusting the TLS paths in a change.
 
+## License
+
+Dual-licensed the same way as the Rust toolchain and Axum:
+
+> Licensed under either of
+>
+> * Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE) or
+>   <http://www.apache.org/licenses/LICENSE-2.0>)
+> * MIT license ([LICENSE-MIT](LICENSE-MIT) or
+>   <http://opensource.org/licenses/MIT>)
+>
+> at your option.
+
+[COPYRIGHT](COPYRIGHT) records the upstream dependency licenses, which are
+preserved.
+
+Unless you explicitly state otherwise, any contribution intentionally submitted
+for inclusion in this project by you, as defined in the Apache-2.0 license,
+shall be dual licensed as above, without any additional terms or conditions.
+
 ## Notes
 
 * `.gitignore` excludes `target/`, any `static*` tree, logs, editor backups, and
