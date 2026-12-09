@@ -1,0 +1,29 @@
+[Unit]
+Description=Axum VirtHost SNI David Marceau CA Static Website
+After=network.target network-online.target multi-user.target kojid.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=fedora
+Group=wheel
+
+MemoryMax=70%
+MemoryHigh=60%
+TasksMax=200
+LimitNOFILE=400
+
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+
+ExecStart=/home/fedora/axum-virthost-sni-server-davidmarceau-ca/target/release/axum-virthost-sni-server-davidmarceau-ca
+WorkingDirectory=/home/fedora/axum-virthost-sni-server-davidmarceau-ca
+ReadWritePaths=/home/fedora/axum-virthost-sni-server-davidmarceau-ca
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,41 @@
+# Rust build output.
+/target/
+
+# Static site content was moved OUT of this repo so the source tree can be
+# published on its own. If content ever lands back here, keep it ignored:
+/static/
+/static*/
+
+# Editor / tooling backups and generated index files.
+*~
+*.swp
+TAGS
+
+# Build and command logs. These hold journal invocation ids, package-manager
+# output and shell history, none of which belong in a public repo.
+*.log
+cargo.build.log
+mitts*.build.log
+wowFixedit.txt
+MyLatestRoundOfCommandsToBuildWildMittsAxumWebServer-*.txt*
+
+# Certificate and key material. Never committed, not even a self-signed
+# localhost test fixture: the unit tests use test-assets/, which each machine
+# regenerates locally with the openssl command in README.md.
+*.pem
+*.key
+*.crt
+*.cer
+*.der
+*.p12
+*.pfx
+*.jks
+*.keystore
+/id_rsa
+/id_ed25519
+/test-assets/
+
+# Scratch config copies. Personal absolute paths and host names still live in
+# src/main.rs (cert paths, static root), which is fine for a personal repo but
+# worth a look before publishing if you want them gone.
+MY_Cargo.toml

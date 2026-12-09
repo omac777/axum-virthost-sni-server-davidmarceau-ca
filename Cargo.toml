@@ -1,0 +1,33 @@
+[package]
+name = "axum-virthost-sni-server-davidmarceau-ca"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Deliberately the ONLY bin target, and deliberately not the name systemd
+# runs. Every build, plain cargo or mitts, bare or with flags, can therefore
+# only ever write `-bin-build-wip`; the live binary is untouched until
+# housekeepWebServer.sh renames the artifact after a successful build.
+# Deployment is always an explicit decision, never a side effect of building.
+# Dots are illegal in cargo target names, hence the hyphen suffix.
+autobins = false
+
+[[bin]]
+name = "axum-virthost-sni-server-davidmarceau-ca-bin-build-wip"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.8.9"
+axum-server = { version = "0.9.2", features = ["tls-rustls"] }
+dashmap = "6.2.1"
+rustls = "0.23.46"
+rustls-pemfile = "2.2.0"
+tokio = { version = "1.0", features = ["full"] }
+tower = { version = "0.5.3", features = ["limit", "util"] }
+tower-http = { version = "0.7.1", features = ["fs", "set-header", "trace"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+
+[dev-dependencies]
+http-body-util = "0.1.5"
+tokio-rustls = "0.26.6"
