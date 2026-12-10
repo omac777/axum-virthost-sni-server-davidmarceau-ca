@@ -27,6 +27,37 @@ machine: 50 raw TCP connections, 50 in-flight requests, 10 s TLS handshake,
 30 s header read, 15 s first request. A connection that opens a socket and says
 nothing cannot hold a slot past the first-request timeout.
 
+## This host has two jobs
+
+The board serving this site is not a dedicated web server. It also runs a
+`kojid` daemon as a build agent in Fedora's RISC-V Koji infrastructure, so it
+alternates between compiling packages and answering HTTP, and the two workloads
+share the same RAM, CPU and process budget.
+
+That shared duty shapes the deployment, and it is worth understanding before
+raising any of the ceilings:
+
+* **Memory is capped by percentage, not by megabytes.** The unit sets
+  `MemoryHigh=60%` and `MemoryMax=70%`. A percentage keeps the reservation
+  correct if the board gains RAM, and it always leaves headroom for a running
+  build root. A fixed megabyte number silently becomes wrong when the board
+  gains RAM or when a build needs more room than was reserved.
+* **`TasksMax=200` is deliberately tight**, because a Koji build forks many
+  compiler and linker processes and they need the thread budget more than a
+  static file server does.
+* **The connection and request caps above exist for the same reason.** Serving
+  `davidmarceau.ca` is latency-tolerant; a build that gets OOM-killed wastes
+  hours of RISC-V compile time. Shedding load is the correct trade.
+* **`After=kojid.service`** in the unit is not a dependency, only an ordering
+  hint. If `kojid` is stopped for maintenance the site keeps serving, and if
+  this unit is stopped `kojid` is unaffected. Neither can take the other down.
+* **The idle-timeout reapers matter more here than on a busy host.** A stalled
+  connection holding a slot is a slot the web server cannot use, and the machine
+  has no spare capacity to absorb that while a build is running.
+
+Traffic is light by design, and the failure mode to protect against is a web
+workload starving a build, not the reverse.
+
 ## Layout
 
 Paths are compiled in as constants near the top of `src/main.rs`:
